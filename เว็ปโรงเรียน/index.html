@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>โรงเรียนนิรันดรวิทยา</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-inner" id="tickerText">
+      <span class="hl">🎉</span> เปิดรับสมัครนักเรียนใหม่ ปีการศึกษา 2569 ตั้งแต่วันนี้เป็นต้นไป &nbsp;&nbsp;&nbsp;
+      <span class="hl">📚</span> เปิดภาคเรียนที่ 1/2569 เดือนพฤษภาคม 2569 &nbsp;&nbsp;&nbsp;
+      <span class="hl">🏆</span> นักเรียน ม.3 คว้ารางวัลชนะเลิศแข่งขันวิทยาศาสตร์ระดับภาค &nbsp;&nbsp;&nbsp;
+      <span class="hl">🌟</span> เปิดหลักสูตร IEP ภาษาอังกฤษเข้มข้น สำหรับทุกระดับชั้น &nbsp;&nbsp;&nbsp;
+      <span class="hl">📖</span> ห้องสมุดดิจิทัลใหม่เปิดให้บริการแล้ว &nbsp;&nbsp;&nbsp;
+      <span class="hl">🎉</span> เปิดรับสมัครนักเรียนใหม่ ปีการศึกษา 2569 ตั้งแต่วันนี้เป็นต้นไป &nbsp;&nbsp;&nbsp;
+      <span class="hl">📚</span> เปิดภาคเรียนที่ 1/2569 เดือนพฤษภาคม 2569 &nbsp;&nbsp;&nbsp;
+      <span class="hl">🏆</span> นักเรียน ม.3 คว้ารางวัลชนะเลิศแข่งขันวิทยาศาสตร์ระดับภาค &nbsp;&nbsp;&nbsp;
+      <span class="hl">🌟</span> เปิดหลักสูตร IEP ภาษาอังกฤษเข้มข้น สำหรับทุกระดับชั้น &nbsp;&nbsp;&nbsp;
+      <span class="hl">📖</span> ห้องสมุดดิจิทัลใหม่เปิดให้บริการแล้ว &nbsp;&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar" id="statusBar">
+    <span>เข้าสู่ระบบในฐานะ <strong id="statusRole">-</strong></span>
+    <button class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo-area" href="#home">
+        <div class="logo-badge"><img
+            src="https://scontent.fbkk5-7.fna.fbcdn.net/v/t39.30808-6/309060652_132763009503341_1438875944242018389_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeHm0kj-XJ-A7nXEClxRthRJYZvEW94aCpZhm8Rb3hoKlrHH9ITnnaP-JVyce8v8DIo1q1rBmeCF_T6fb8Di_GQl&_nc_ohc=85Ms-vYO45AQ7kNvwFfp-cx&_nc_oc=AdrOk6Az_Rl7sid8M4P-V6-XfJBtFL9IT7H-0fqTd580WU7j5KVWqlXDlcHP3P7k_MSb0o8bwquZ0j9n6e628sdL&_nc_zt=23&_nc_ht=scontent.fbkk5-7.fna&_nc_gid=ikBCFzv7bVzh2VIuGh7yuA&_nc_ss=7b2a8&oh=00_Af04B2FpBNhIf17yHfGizRq2SfgacFq-KNkvViyanFbbYw&oe=69F649DB"
+            alt="โลโก้โรงเรียนนิรันดรวิทยา"
+            onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'color:var(--gold);font-weight:700;font-size:14px;letter-spacing:1px\'>น.ว.</span>';">
+        </div>
+        <div class="logo-text">
+          <h1>โรงเรียนนิรันดรวิทยา</h1>
+          <p>Nirandon Wittaya School · นราธิวาส</p>
+        </div>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a onclick="scrollToSection('home')" class="active" id="nav-home">หน้าแรก</a>
+        <a onclick="scrollToSection('intro')" id="nav-intro">แนะนำโรงเรียน</a>
+        <a onclick="scrollToSection('about')" id="nav-about">เกี่ยวกับเรา</a>
+        <a onclick="scrollToSection('management')" id="nav-management">ผู้บริหาร</a>
+        <a onclick="scrollToSection('programs')" id="nav-programs">หลักสูตร</a>
+        <a onclick="scrollToSection('news')" id="nav-news">ข่าวสาร</a>
+        <a onclick="scrollToSection('staff')" id="nav-staff">บุคลากร</a>
+        <a onclick="scrollToSection('contact')" id="nav-contact">ติดต่อ</a>
+        <a onclick="scrollToSection('systems')" id="nav-systems" class="nav-login-btn" style="color:#fff">ระบบต่างๆ</a>
+        <a onclick="openLoginModal('teacher')" id="nav-teacher" class="nav-login-btn"
+          style="margin-left:4px">เข้าสู่ระบบครู</a>
+      </div>
+      <div class="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a onclick="scrollToSection('home');toggleMobile()">หน้าแรก</a>
+      <a onclick="scrollToSection('intro');toggleMobile()">แนะนำโรงเรียน</a>
+      <a onclick="scrollToSection('about');toggleMobile()">เกี่ยวกับเรา</a>
+      <a onclick="scrollToSection('management');toggleMobile()">ผู้บริหาร</a>
+      <a onclick="scrollToSection('programs');toggleMobile()">หลักสูตร</a>
+      <a onclick="scrollToSection('news');toggleMobile()">ข่าวสาร</a>
+      <a onclick="scrollToSection('staff');toggleMobile()">บุคลากร</a>
+      <a onclick="scrollToSection('contact');toggleMobile()">ติดต่อ</a>
+      <a onclick="scrollToSection('systems');toggleMobile()">ระบบต่างๆ</a>
+      <a onclick="openLoginModal('teacher');toggleMobile()">เข้าสู่ระบบครู</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div id="mainContent">
+
+    <!-- HERO -->
+    <section id="home">
+      <div class="hero">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <div class="hero-badge">ยินดีต้อนรับสู่ โรงเรียนนิรันดรวิทยา</div>
+            <h2>สร้างแรงบันดาลใจ<br>พัฒนา<em>ศักยภาพ</em><br>สู่อนาคตที่ยั่งยืน</h2>
+            <p>วิชาการควบคู่คุณธรรม ภาษาอังกฤษ-อาหรับจากเจ้าของภาษา<br>ภายใต้โครงการตามพระราชดำริ
+              สมเด็จพระกนิษฐาธิราชเจ้า</p>
+            <div class="hero-btns">
+              <button class="btn-gold" onclick="openLoginModal('teacher')">เข้าสู่ระบบครู</button>
+              <button class="btn-outline-w" onclick="scrollToSection('systems')">ไปยังระบบต่างๆ</button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="num" id="statYears">19</div>
+              <div class="lbl">ปีแห่งการศึกษา</div>
+            </div>
+            <div class="stat-card">
+              <div class="num" id="statStudents">1,478</div>
+              <div class="lbl">นักเรียนทั้งหมด</div>
+            </div>
+            <div class="stat-card">
+              <div class="num" id="statTeachers">9</div>
+              <div class="lbl">ครูและบุคลากร</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEMS -->
+    <section id="systems" class="section section-alt">
+      <div class="section-inner">
+        <div class="sec-title">ระบบต่างๆ ภายในโรงเรียน</div>
+        <div class="divider"></div>
+        <p class="sec-sub">เข้าถึงระบบบริการดิจิทัลของโรงเรียนนิรันดรวิทยา</p>
+        <div class="systems-grid" id="systemsGrid">
+          <a class="sys-card" id="sysAttend" href="#" onclick="openAttend(event)">
+            <div class="sys-badge">ต้องการ Login</div>
+            <div class="sys-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <polyline points="16 11 18 13 22 9" />
+              </svg>
+            </div>
+            <h4>เช็คชื่อนักเรียน</h4>
+            <p>ระบบบันทึกการเข้าเรียน สำหรับครูและบุคลากร</p>
+          </a>
+          <a class="sys-card" href="https://www.crazygames.com/th/t/educational" target="_blank">
+            <div class="sys-icon">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <h4>เกมให้ความรู้</h4>
+            <p>เรียนรู้ผ่านเกมการศึกษาออนไลน์ที่สนุกและมีประโยชน์</p>
+          </a>
+          <a class="sys-card" href="https://gemini.google.com/share/be4f8e18f8ee" target="_blank">
+            <div class="sys-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <h4>สมัครเรียนออนไลน์</h4>
+            <p>กรอกใบสมัครเข้าศึกษาต่อออนไลน์ได้ทันที</p>
+          </a>
+          <div class="sys-card" style="cursor:default;">
+            <div class="sys-badge dev">กำลังพัฒนา</div>
+            <div class="sys-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <h4>ดูเกรดนักเรียน</h4>
+            <p>ระบบตรวจสอบผลการเรียนออนไลน์ (เร็วๆ นี้)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section id="intro" class="section">
+      <div class="section-inner">
+        <div class="sec-title">แนะนำโรงเรียน</div>
+        <div class="divider"></div>
+        <div class="intro-grid">
+          <div class="intro-text">
+            <p>โรงเรียนนิรันดรวิทยา ก่อตั้งในรูปแบบ <strong>"โรงเรียนปอเนาะ"</strong> เมื่อปี พ.ศ. 2515 โดยนายแว
+              ดือรานิง ณ หมู่ที่ 9 ตำบลบางปอ อำเภอเมือง จังหวัดนราธิวาส
+              เพื่อมุ่งเน้นการสอนด้านศาสนาและจริยธรรมให้แก่เยาวชนในท้องถิ่น</p>
+            <p>จากจุดเริ่มต้นที่สอนเฉพาะหลักสูตรปอเนาะ โรงเรียนพัฒนาอย่างต่อเนื่องจนกลายเป็นสถาบันการศึกษาที่ครบวงจร
+              เปิดสอนตั้งแต่ระดับอนุบาลจนถึงมัธยมศึกษาตอนปลาย</p>
+            <p>ความภาคภูมิใจสูงสุดคือการได้รับพระมหากรุณาธิคุณจาก <strong>สมเด็จพระกนิษฐาธิราชเจ้า
+                กรมสมเด็จพระเทพรัตนราชสุดาฯ</strong> ทรงรับโรงเรียนเข้าอยู่ในโครงการตามพระราชดำริ พ.ศ. 2544
+              และเสด็จเยี่ยมเยียนใน พ.ศ. 2547</p>
+            <div class="intro-feats">
+              <div class="feat-item">
+                <div class="feat-dot"></div>การศึกษาที่มีคุณภาพ
+              </div>
+              <div class="feat-item">
+                <div class="feat-dot"></div>วิชาสามัญ + ศาสนา
+              </div>
+              <div class="feat-item">
+                <div class="feat-dot"></div>ภาษาอังกฤษ-อาหรับ
+              </div>
+              <div class="feat-item">
+                <div class="feat-dot"></div>โครงการพระราชดำริ
+              </div>
+              <div class="feat-item">
+                <div class="feat-dot"></div>MOU นานาชาติ
+              </div>
+              <div class="feat-item">
+                <div class="feat-dot"></div>เกษตรพอเพียง
+              </div>
+            </div>
+            <table class="school-info-table" style="margin-top:20px;">
+              <tr>
+                <td>ชื่อทางการ</td>
+                <td>โรงเรียนนิรันดรวิทยา</td>
+              </tr>
+              <tr>
+                <td>อักษรย่อ</td>
+                <td>น.ว.</td>
+              </tr>
+              <tr>
+                <td>สังกัด</td>
+                <td>สำนักงานคณะกรรมการส่งเสริมการศึกษาเอกชน (สช.)</td>
+              </tr>
+              <tr>
+                <td>สีประจำโรงเรียน</td>
+                <td>ฟ้า - ขาว</td>
+              </tr>
+              <tr>
+                <td>สโลแกน</td>
+                <td>เรียนดียึดมั่นสาสนาจรรณยางาม</td>
+              </tr>
+            </table>
+          </div>
+          <div>
+            <div class="video-wrap">
+              <iframe src="https://www.youtube.com/embed/q50XtBqojh4" allowfullscreen loading="lazy"
+                title="วิดีโอแนะนำโรงเรียนนิรันดรวิทยา"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section section-alt">
+      <div class="section-inner">
+        <div class="sec-title">เกี่ยวกับเรา</div>
+        <div class="divider"></div>
+        <div class="about-pillars">
+          <div class="pillar">
+            <h4>พันธกิจ</h4>
+            <p>จัดการศึกษาที่มีคุณภาพ พัฒนาผู้เรียนให้มีความรู้ คุณธรรม และทักษะชีวิต</p>
+          </div>
+          <div class="pillar">
+            <h4>วิสัยทัศน์</h4>
+            <p>วิชาการควบคู่คุณธรรม บูรณาการวิชาสามัญ ศาสนา และคัมภีร์อัลกุรอาน</p>
+          </div>
+          <div class="pillar">
+            <h4>อัตลักษณ์</h4>
+            <p>ส่งเสริมการเรียนรู้ภาษาอังกฤษและภาษาอาหรับจากเจ้าของภาษา ทักษะคอมพิวเตอร์และวิทยาศาสตร์</p>
+          </div>
+          <div class="pillar">
+            <h4>เอกลักษณ์</h4>
+            <p>น้อมนำเศรษฐกิจพอเพียง ฝึกทักษะอาชีพผ่านโครงการเกษตรพอเพียงและสหกรณ์</p>
+          </div>
+        </div>
+        <div class="philosophy-block">
+          <p>"ความรู้ที่มีแต่ไม่ได้ปฏิบัติ ก็เปรียบเสมือนกับต้นไม้ที่ไร้ผล"</p>
+          <span>ปรัชญาโรงเรียนนิรันดรวิทยา</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANAGEMENT -->
+    <section id="management" class="section">
+      <div class="section-inner">
+        <div class="sec-title">ทีมผู้บริหาร</div>
+        <div class="divider"></div>
+        <p class="sec-sub">ผู้บริหารที่มีประสบการณ์ นำพาโรงเรียนสู่ความเป็นเลิศทางการศึกษา</p>
+        <div class="mgmt-grid" id="mgmtGrid">
+          <!-- ข้อมูลจะถูกโหลดจาก Firebase -->
+          <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--gray-400)">กำลังโหลดข้อมูลผู้บริหาร...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section id="programs" class="section section-alt">
+      <div class="section-inner">
+        <div class="sec-title">หลักสูตรของเรา</div>
+        <div class="divider"></div>
+        <p class="sec-sub">หลักสูตรอิงแกนกลางการศึกษาขั้นพื้นฐาน ผสมผสานวิชาศาสนา ออกแบบเพื่อนักเรียนทุกระดับ</p>
+        <div class="prog-grid">
+          <div class="prog-card">
+            <div class="prog-icon"><svg viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg></div>
+            <h4>ห้องคิง (KING)</h4>
+            <p>ห้องเรียนพิเศษระดับสูง เน้นความเป็นเลิศทางวิชาการ ทั้งวิทยาศาสตร์ คณิตศาสตร์ และภาษา</p>
+            <span class="prog-tag">ห้องพิเศษ</span>
+          </div>
+          <div class="prog-card">
+            <div class="prog-icon"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4l3 3" />
+              </svg></div>
+            <h4>ห้อง SMPE</h4>
+            <p>เน้นวิทยาศาสตร์ คณิตศาสตร์ ฟิสิกส์ และวิศวกรรมศาสตร์เบื้องต้น</p>
+            <span class="prog-tag">วิทย์-คณิต</span>
+          </div>
+          <div class="prog-card">
+            <div class="prog-icon"><svg viewBox="0 0 24 24">
+                <path
+                  d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18" />
+              </svg></div>
+            <h4>ห้องวิทย์คณิต</h4>
+            <p>หลักสูตรวิทยาศาสตร์และคณิตศาสตร์เข้มข้น เตรียมพร้อมสู่การศึกษาต่อระดับสูง</p>
+            <span class="prog-tag">วิทย์-คณิต</span>
+          </div>
+          <div class="prog-card">
+            <div class="prog-icon"><svg viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg></div>
+            <h4>ห้องศิลป์คำนวณ</h4>
+            <p>ผสมผสานศิลปะกับคณิตศาสตร์และคอมพิวเตอร์ เน้นความคิดสร้างสรรค์</p>
+            <span class="prog-tag">ศิลป์-คำนวณ</span>
+          </div>
+          <div class="prog-card">
+            <div class="prog-icon"><svg viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg></div>
+            <h4>ห้องศิลป์ภาษา</h4>
+            <p>เน้นภาษาอังกฤษ ภาษาอาหรับ และภาษาไทย จากเจ้าของภาษา</p>
+            <span class="prog-tag">ศิลป์-ภาษา</span>
+          </div>
+          <div class="prog-card">
+            <div class="prog-icon"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg></div>
+            <h4>ห้องทั่วไป</h4>
+            <p>หลักสูตรแกนกลาง ผสมผสานวิชาศาสนา สำหรับนักเรียน ม.1–3 ทั่วไป</p>
+            <span class="prog-tag">ม.1–3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="section">
+      <div class="section-inner">
+        <div class="news-header">
+          <div>
+            <div class="sec-title">ข่าวสารและกิจกรรม</div>
+            <div class="divider"></div>
+          </div>
+          <div class="news-fb-links">
+            <a class="fb-btn" href="https://www.facebook.com/share/1GGRokFKFc/" target="_blank">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+              เพจประถม
+            </a>
+            <a class="fb-btn" href="https://www.facebook.com/share/1DhY5NTzHJ/" target="_blank">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+              เพจมัธยม
+            </a>
+          </div>
+        </div>
+        <p class="sec-sub">อัปเดตข่าวสารล่าสุดจากเพจ Facebook ของโรงเรียน</p>
+        <div class="news-grid">
+          <!-- ข้อมูลจะถูกโหลดจาก Firebase -->
+          <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--gray-400)">กำลังโหลดข่าวสาร...</div>
+        </div>
+        <div class="news-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+          </svg>
+          ติดตามข่าวสารล่าสุดได้ที่เพจ Facebook ของโรงเรียน —
+          <a href="https://www.facebook.com/share/1DhY5NTzHJ/" target="_blank"
+            style="color:var(--blue-600);font-weight:700;margin-left:4px;">เพจมัธยม</a>
+          <a href="https://www.facebook.com/share/1GGRokFKFc/" target="_blank"
+            style="color:var(--blue-600);font-weight:700;margin-left:8px;">เพจประถม</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAFF -->
+    <section id="staff" class="section section-alt">
+      <div class="section-inner">
+        <div class="sec-title">บุคลากร</div>
+        <div class="divider"></div>
+        <p class="sec-sub">ครูและบุคลากรที่มีคุณภาพ มุ่งมั่นพัฒนาศักยภาพของนักเรียน</p>
+        <div class="staff-grid" id="staffGrid">
+          <!-- ข้อมูลจะถูกโหลดจาก Firebase -->
+          <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--gray-400)">กำลังโหลดข้อมูลบุคลากร...
+          </div>
+        </div>
+        <div class="staff-note">
+          มีครูและบุคลากรทั้งหมด 100+ คน — ข้อมูลรายละเอียดสามารถติดต่อสอบถามได้ที่โรงเรียน
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="section-inner">
+        <div class="sec-title">ติดต่อโรงเรียน</div>
+        <div class="divider"></div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>โรงเรียนนิรันดรวิทยา</h3>
+            <div class="c-item">
+              <div class="c-dot"></div>
+              <span><strong>ที่อยู่</strong>หมู่ที่ 9 ตำบลบางปอ อำเภอเมือง จังหวัดนราธิวาส</span>
+            </div>
+            <div class="c-item">
+              <div class="c-dot"></div>
+              <span><strong>โทรศัพท์</strong>ติดต่อสอบถามที่โรงเรียนโดยตรง</span>
+            </div>
+            <div class="c-item">
+              <div class="c-dot"></div>
+              <span><strong>Facebook ประถม</strong><a href="https://www.facebook.com/share/1GGRokFKFc/" target="_blank"
+                  style="color:var(--blue-200);">คลิกเพื่อเยี่ยมชมเพจ</a></span>
+            </div>
+            <div class="c-item">
+              <div class="c-dot"></div>
+              <span><strong>Facebook มัธยม</strong><a href="https://www.facebook.com/share/1DhY5NTzHJ/" target="_blank"
+                  style="color:var(--blue-200);">คลิกเพื่อเยี่ยมชมเพจ</a></span>
+            </div>
+            <div class="c-item">
+              <div class="c-dot"></div>
+              <span><strong>เวลาทำการ</strong>จันทร์ – ศุกร์ 08.00 – 16.30 น.</span>
+            </div>
+            <div style="margin-top:20px;">
+              <a href="https://gemini.google.com/share/be4f8e18f8ee" target="_blank" class="btn-gold"
+                style="display:inline-block;text-decoration:none;font-size:13px;padding:10px 20px;border-radius:7px;font-weight:700;">สมัครเรียนออนไลน์</a>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.560978052889!2d101.7874171!3d6.3212499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31b3f42e08be09af%3A0xfa39713fee3241d8!2z4LmC4Lij4LiH4LmA4Lij4Li14Lii4LiZ4LiZ4Li04Lij4Lix4LiZ4LiU4Lij4Lin4Li04LiX4Lii4Liy!5e0!3m2!1sth!2sth!4v1776162813268!5m2!1sth!2sth"
+              allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="แผนที่โรงเรียนนิรันดรวิทยา"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end mainContent -->
+
+  <!-- DASHBOARD (Developer/Teacher) -->
+  <div id="dashboard">
+    <div class="dash-inner">
+      <div class="dash-header">
+        <h2 id="dashTitle">แดชบอร์ด</h2>
+        <button class="btn-sm" onclick="showMain()">← กลับหน้าหลัก</button>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-stat">
+          <div class="n">1,400</div>
+          <div class="l">นักเรียนทั้งหมด</div>
+        </div>
+        <div class="dash-stat">
+          <div class="n">100</div>
+          <div class="l">ครูและบุคลากร</div>
+        </div>
+        <div class="dash-stat">
+          <div class="n">52+</div>
+          <div class="l">ปีแห่งการศึกษา</div>
+        </div>
+        <div class="dash-stat">
+          <div class="n">4</div>
+          <div class="l">ระบบออนไลน์</div>
+        </div>
+      </div>
+
+      <!-- TEACHER PANEL -->
+      <div id="teacherPanel" class="dash-section" style="display:none;">
+        <h3>ระบบสำหรับครู</h3>
+        <div class="teacher-sys-grid">
+          <a class="teacher-sys-link" href="https://nirandon-attendance-pro.base44.app/"
+            target="_blank">เช็คชื่อนักเรียน</a>
+          <a class="teacher-sys-link" href="https://www.crazygames.com/th/t/educational"
+            target="_blank">เกมให้ความรู้</a>
+          <a class="teacher-sys-link" href="https://gemini.google.com/share/be4f8e18f8ee"
+            target="_blank">สมัครเรียนออนไลน์</a>
+          <div class="teacher-sys-link" style="opacity:0.5;cursor:default;">ดูเกรดนักเรียน (เร็วๆ นี้)</div>
+        </div>
+      </div>
+
+      <!-- DEV ONLY PANELS -->
+      <div id="devPanels">
+        <div class="dash-section">
+          <h3>จัดการระบบต่างๆ (ลิงก์)</h3>
+          <div id="sysList"></div>
+          <div class="dash-row" style="margin-top:12px;">
+            <div class="dash-field" style="margin:0;flex:2;"><label>ชื่อระบบ</label><input id="newSysName"
+                placeholder="เช่น ระบบใหม่"></div>
+            <div class="dash-field" style="margin:0;flex:3;"><label>URL</label><input id="newSysUrl"
+                placeholder="https://..."></div>
+            <button class="btn-sm" onclick="addSystem()" style="flex:0;min-width:80px;">เพิ่ม</button>
+          </div>
+        </div>
+
+        <div class="dash-section">
+          <h3>📰 จัดการข่าวสาร (ลิงก์จากเพจ Facebook)</h3>
+          <p style="font-size:12px;color:var(--gray-400);margin-bottom:12px;">เพิ่มลิงก์โพสต์จากเพจ Facebook
+            เพื่ออัปเดตข่าวสาร</p>
+          <div id="newsList"></div>
+          <div style="margin-top:12px;border-top:1px solid var(--blue-100);padding-top:14px;">
+            <div class="dash-row">
+              <div class="dash-field" style="margin:0;flex:2;"><label>หัวข้อข่าว</label><input id="newNewsTitle"
+                  placeholder="ชื่อโพสต์/หัวข้อข่าว"></div>
+              <div class="dash-field" style="margin:0;flex:1;"><label>หมวด</label><input id="newNewsTag"
+                  placeholder="เช่น รางวัล"></div>
+            </div>
+            <div class="dash-field" style="margin-top:10px;"><label>🔗 URL ลิงก์โพสต์ Facebook</label><input
+                id="newNewsUrl" placeholder="https://www.facebook.com/..."></div>
+            <div class="dash-field" style="margin-top:8px;"><label>วันที่ (ไม่บังคับ)</label><input id="newNewsDate"
+                placeholder="เช่น 28 เม.ย. 2569"></div>
+            <button class="btn-sm" style="margin-top:8px;" onclick="addNews()">เพิ่มข่าว</button>
+          </div>
+        </div>
+
+        <div class="dash-section">
+          <h3>👤 จัดการข้อมูลผู้บริหาร</h3>
+          <div id="mgmtList"></div>
+          <div style="margin-top:12px;border-top:1px solid var(--blue-100);padding-top:14px;">
+            <div class="dash-row">
+              <div class="dash-field" style="margin:0;flex:1;"><label>ชื่อ-นามสกุล</label><input id="newMgmtName"
+                  placeholder="ชื่อ-นามสกุล"></div>
+              <div class="dash-field" style="margin:0;flex:1;"><label>ตำแหน่ง</label><input id="newMgmtRole"
+                  placeholder="ตำแหน่ง"></div>
+            </div>
+            <div class="dash-field" style="margin-top:8px;"><label>🖼️ URL รูปภาพ (ไม่บังคับ)</label><input
+                id="newMgmtImg" placeholder="https://... หรือเว้นว่างใช้ emoji"></div>
+            <button class="btn-sm" onclick="addMgmt()" style="margin-top:8px;">เพิ่มผู้บริหาร</button>
+          </div>
+        </div>
+
+        <div class="dash-section">
+          <h3>👩‍🏫 จัดการบุคลากร</h3>
+          <div id="staffList"></div>
+          <div style="margin-top:12px;border-top:1px solid var(--blue-100);padding-top:14px;">
+            <div class="dash-row">
+              <div class="dash-field" style="margin:0;flex:1;"><label>ชื่อ-นามสกุล / กลุ่มงาน</label><input
+                  id="newStaffName" placeholder="ชื่อหรือฝ่าย"></div>
+              <div class="dash-field" style="margin:0;flex:1;"><label>สาขา/หน้าที่</label><input id="newStaffRole"
+                  placeholder="สาขาวิชา"></div>
+            </div>
+            <div class="dash-field" style="margin-top:8px;"><label>🖼️ URL รูปภาพ (ไม่บังคับ)</label><input
+                id="newStaffImg" placeholder="https://... หรือเว้นว่างใช้ emoji"></div>
+            <button class="btn-sm" onclick="addStaff()" style="margin-top:8px;">เพิ่มบุคลากร</button>
+          </div>
+        </div>
+
+        <div class="dash-section">
+          <h3>แก้ไขข้อมูลสถิติหน้าหลัก</h3>
+          <div class="dash-row">
+            <div class="dash-field"><label>จำนวนนักเรียน</label><input id="editStudents" value="1,400+"></div>
+            <div class="dash-field"><label>จำนวนครู</label><input id="editTeachers" value="100+"></div>
+            <div class="dash-field"><label>ปีแห่งการศึกษา</label><input id="editYears" value="52+"></div>
+          </div>
+          <button class="btn-sm" onclick="saveStats()">บันทึกสถิติ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h3 id="modalTitle">เข้าสู่ระบบ</h3>
+      <p id="modalDesc">กรุณากรอกรหัสผ่านเพื่อเข้าสู่ระบบ</p>
+      <div class="modal-err" id="modalErr">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่</div>
+      <input type="password" id="passInput" placeholder="รหัสผ่าน" onkeydown="if(event.key==='Enter')doLogin()">
+      <div class="modal-btns">
+        <button class="btn-blue" onclick="doLogin()">เข้าสู่ระบบ</button>
+        <button class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <h4>โรงเรียนนิรันดรวิทยา</h4>
+          <p>สถานศึกษาคุณภาพภายใต้โครงการตามพระราชดำริ สมเด็จพระกนิษฐาธิราชเจ้า กรมสมเด็จพระเทพรัตนราชสุดาฯ</p>
+          <p style="margin-top:8px;color:var(--gold);font-size:11px;">สังกัด สำนักงานคณะกรรมการส่งเสริมการศึกษาเอกชน
+            (สช.)</p>
+          <p style="color:rgba(168,196,240,0.7);font-size:11px;margin-top:6px;">ก่อตั้ง พ.ศ. 2515 · นราธิวาส</p>
+        </div>
+        <div>
+          <h4>เมนูหลัก</h4>
+          <a onclick="scrollTo('home')">หน้าแรก</a>
+          <a onclick="scrollTo('intro')">แนะนำโรงเรียน</a>
+          <a onclick="scrollTo('about')">เกี่ยวกับเรา</a>
+          <a onclick="scrollTo('management')">ผู้บริหาร</a>
+          <a onclick="scrollTo('staff')">บุคลากร</a>
+        </div>
+        <div>
+          <h4>บริการ</h4>
+          <a onclick="scrollTo('programs')">หลักสูตร</a>
+          <a onclick="scrollTo('news')">ข่าวสาร</a>
+          <a onclick="scrollTo('systems')">ระบบต่างๆ</a>
+          <a onclick="scrollTo('contact')">ติดต่อเรา</a>
+          <a href="https://gemini.google.com/share/be4f8e18f8ee" target="_blank">สมัครเรียน</a>
+        </div>
+        <div>
+          <h4>ติดตามเรา</h4>
+          <a href="https://www.facebook.com/share/1GGRokFKFc/" target="_blank">Facebook เพจประถม</a>
+          <a href="https://www.facebook.com/share/1DhY5NTzHJ/" target="_blank">Facebook เพจมัธยม</a>
+          <a href="https://nirandon-attendance-pro.base44.app/" target="_blank">ระบบเช็คชื่อ</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2569 โรงเรียนนิรันดรวิทยา · พัฒนาาโดยชมรม TIN
+        <span style="margin-left:16px;cursor:pointer;opacity:0.5;" onclick="openLoginModal('dev')"
+          title="Developer Login">⚙</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
